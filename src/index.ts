@@ -1,19 +1,18 @@
 import { readFileSync } from "node:fs";
 import { buildMoveTimeline } from "./buildMoveTimeline";
+import { formatTimeline } from "./formatTimeline";
 
-const filepath = process.argv[2];
-const pgn = readFileSync(filepath, "utf-8");
+function main() {
+  const filepath = process.argv[2];
 
-const timeline = buildMoveTimeline(pgn);
+  if (!filepath) {
+    console.error("Usage: pnpm dev <path-to-pgn>");
+    process.exit(1);
+  }
 
-for (const frame of timeline) {
-  const moveLabel =
-    frame.color === "white" ? `${frame.moveNumber}.` : `${frame.moveNumber}...`;
-
-  const suffix = frame.isCheckmate ? " #" : frame.isCheck ? " +" : "";
-
-  console.log(`${moveLabel} ${frame.san}${suffix}`);
-  console.log(`Before: ${frame.fenBefore}`);
-  console.log(`After:  ${frame.fenAfter}`);
-  console.log("");
+  const pgn = readFileSync(filepath, "utf-8");
+  const timeline = buildMoveTimeline(pgn);
+  formatTimeline(timeline);
 }
+
+main();
