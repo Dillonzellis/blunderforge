@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildMoveTimeline } from "./buildMoveTimeline";
 import { formatTimeline } from "./formatTimeline";
+import { spawnStockfish } from "./spawnStockfish";
 
 function main() {
   const filepath = process.argv[2];
@@ -12,7 +13,9 @@ function main() {
 
   const pgn = readFileSync(filepath, "utf-8");
   const timeline = buildMoveTimeline(pgn);
-  formatTimeline(timeline);
+  // formatTimeline(timeline);
+
+  spawnStockfish();
 }
 
 main();
